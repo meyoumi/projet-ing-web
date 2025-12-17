@@ -1,0 +1,44 @@
+spring:
+  main:
+    web-application-type: reactive
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # Évite les doublons sur les headers CORS (dont Access-Control-Allow-Origin)
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+
+      # CORS global
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"   # une seule origine pour ton Angular
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+jwt:
+  secret: ajsd87as6df8as98df89asf89asd7f89a8sd7fa8sdf7a8sdf7a8sf7a8sdf7a8sdf7a8sdf7a8sdf7a8sd76fa876f8as7df8a7s6df7a6sdf786asd786asd
+  expiration: 86400000
+
+logging:
+  level:
+    root: INFO
+    com.example.gateway: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
